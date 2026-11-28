@@ -313,6 +313,7 @@ function createWindow() {
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('avlumi://mostrar')) { mostrarJanela(); return { action: 'deny' }; }
     if (url.startsWith('avlumi://atualizar')) { if (atualizacaoPronta) { try { autoUpdater.quitAndInstall(true, true); } catch (_e) {} } return { action: 'deny' }; }
+    if (url.startsWith('avlumi://versao')) { avisarTela('avlumi-versao', { versao: app.getVersion() }); return { action: 'deny' }; }
     if (url.startsWith('avlumi://tem-atualizacao')) { if (atualizacaoPronta) avisarTela('avlumi-atualizacao', { versao: atualizacaoPronta }); return { action: 'deny' }; }
     if (url.startsWith('avlumi://icone/')) { trocarIcone(url.slice('avlumi://icone/'.length).replace(/[^a-z]/g, '')); return { action: 'deny' }; }
     if (url.startsWith('avlumi://ptt/')) { comandoPtt(url.slice('avlumi://ptt/'.length)); return { action: 'deny' }; }
