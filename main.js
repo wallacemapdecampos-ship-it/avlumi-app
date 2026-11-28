@@ -510,6 +510,12 @@ app.whenReady().then(async () => {
       // aplica e reinicia já na versão nova
       setTimeout(() => { try { autoUpdater.quitAndInstall(true, true); } catch (_e) { atualizando = false; liberar(); } }, 900);
     });
+    // diário da atualização (ajuda a descobrir por que não atualizou)
+    autoUpdater.on('checking-for-update', () => log('atualização: procurando…'));
+    autoUpdater.on('update-available', (i) => log('atualização: disponível', i && i.version));
+    autoUpdater.on('update-not-available', (i) => log('atualização: já está na mais nova', i && i.version));
+    autoUpdater.on('update-downloaded', (i) => log('atualização: baixada', i && i.version, telaPronta ? '(app aberto: aviso)' : '(instalando agora)'));
+    autoUpdater.on('error', (e) => { const m = String((e && e.message) || e).slice(0, 300); log('atualização: ERRO', m); avisarTela('avlumi-diag', { msg: 'Atualização falhou', detalhe: m + ' | versão ' + app.getVersion() }); });
     autoUpdater.on('update-not-available', liberar); // já está na versão mais nova → abre
     autoUpdater.on('error', () => { atualizando = false; liberar(); }); // sem internet/erro → abre mesmo assim
 
