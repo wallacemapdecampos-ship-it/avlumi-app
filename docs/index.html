@@ -11,13 +11,13 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Avlumi — Sua comunidade. Seu mundo." />
 <meta property="og:description" content="Converse, jogue e crie comunidades incríveis com pessoas de todo o Brasil e do mundo." />
-<meta property="og:image" content="https://avlumi.com.br/og.jpg" />
+<meta property="og:image" content="https://avlumi.com.br/og.jpg?v=3" />
 <meta property="og:url" content="https://avlumi.com.br/" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="hero.webp" />
+<link rel="preload" as="image" href="hero.webp?v=3" />
 <style>
   /* ===== Tokens ===== */
   :root{
@@ -101,7 +101,7 @@
   .seta{flex:none;margin-left:auto;width:calc(28*var(--u));height:calc(28*var(--u));border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);font-size:calc(14*var(--u));color:#C9CAE2}
 
   /* ===== Parte de baixo ===== */
-  .mock{position:absolute;left:calc(48*var(--u));top:calc(662*var(--u));width:calc(802*var(--u));z-index:2;
+  .mock{position:absolute;left:calc(48*var(--u));top:calc(662*var(--u));width:calc(802*var(--u));height:auto;z-index:2;
     -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
   .castelo{position:absolute;right:0;top:calc(662*var(--u));width:calc(342*var(--u));z-index:1;pointer-events:none;
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 25%),linear-gradient(180deg,transparent 0,#000 14%,#000 85%,transparent 100%);
@@ -208,9 +208,13 @@
     .link-nav.btn{text-decoration:none}
     .acoes{gap:8px}
     .arte{position:relative;left:auto;width:100%;margin-top:0}
-    .arte img{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+    .arte img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%)}
     .hero-txt,.cards,.mock,.chamada,.versao{position:relative;left:auto;top:auto;width:auto}
-    .hero-txt{padding:0 20px;margin-top:-6px}
+    .hero-txt{padding:0 20px;margin-top:18px}
+    /* no celular: título e botões primeiro, a arte dos personagens logo abaixo (sem cortar rostos) */
+    #conteudo{display:flex;flex-direction:column}
+    #conteudo>.hero-txt{order:-1}
+    #conteudo>.arte{margin-top:22px}
     h1{font-size:clamp(36px,10.5vw,56px)}
     .sub{font-size:17px;max-width:none}
     .ctas{flex-direction:column}
@@ -256,10 +260,10 @@
   </header>
 
   <main id="conteudo">
-    <div class="arte"><img src="hero.webp" width="2344" height="1300" alt="Personagens com headsets ao redor de uma janela da Avlumi com canais, conversa e chamada de vídeo" fetchpriority="high" /></div>
+    <div class="arte"><img src="hero.webp?v=3" width="2040" height="1024" alt="Killdary, Naty, RafaFPS e DevLucas, os personagens da Avlumi, com headsets ao lado de uma janela com canais, conversa e chamada de vídeo" fetchpriority="high" /></div>
 
     <div class="hero-txt">
-      <span class="selo"><b></b>100% Gratuito <i>•</i> Comunidade sem limites</span>
+      <span class="selo"><b></b>Grátis para começar <i>•</i> Feito no Brasil</span>
       <h1><span>Sua comunidade.</span><span class="l2">Seu mundo.</span></h1>
       <p class="sub">Converse, jogue e crie comunidades incríveis com pessoas de todo o Brasil e do mundo.</p>
       <div class="ctas">
@@ -275,7 +279,7 @@
       <ul class="confianca">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.6" fill="#8E7BFF"/><circle cx="16.5" cy="9" r="2.8" fill="#6F67E8"/><path d="M1.5 20c0-4 3.1-6.4 7-6.4s7 2.4 7 6.4z" fill="#8E7BFF"/><path d="M15.4 20c0-2-.6-3.7-1.7-5 3.8-.8 8.8.9 8.8 5z" fill="#6F67E8"/></svg>Comunidades de todo o Brasil</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h7.3L10 22l10-12.4h-7.4z" fill="#FACC15"/></svg>Conexão instantânea</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6.6C4 17 7.4 20.7 12 22c4.6-1.3 8-5 8-10.4V5z" fill="#22C55E"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#062A14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Seguro e confiável</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6.6C4 17 7.4 20.7 12 22c4.6-1.3 8-5 8-10.4V5z" fill="#22C55E"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#062A14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verificação em duas etapas</li>
       </ul>
     </div>
 
@@ -287,12 +291,12 @@
       </a>
       <a class="card" href="https://app.avlumi.com.br/">
         <img src="ic2.png" alt="" width="66" height="60" />
-        <div><h3>Voz e vídeo em tempo real</h3><p>Conecte-se com amigos e sua comunidade com qualidade de som e vídeo impecável.</p></div>
+        <div><h3>Voz e vídeo em tempo real</h3><p>Conecte-se com amigos e sua comunidade com voz, vídeo e tela compartilhada.</p></div>
         <span class="seta" aria-hidden="true">→</span>
       </a>
       <a class="card" href="https://app.avlumi.com.br/">
         <img src="ic3.png" alt="" width="64" height="60" />
-        <div><h3>Privacidade e controle</h3><p>Seus dados sempre protegidos, com ferramentas completas de moderação e controle de acesso.</p></div>
+        <div><h3>Privacidade e controle</h3><p>Verificação em duas etapas, ferramentas de moderação e controle de quem entra.</p></div>
         <span class="seta" aria-hidden="true">→</span>
       </a>
       <a class="card" href="https://app.avlumi.com.br/">
@@ -302,7 +306,7 @@
       </a>
     </div>
 
-    <img class="mock" src="mock.webp" width="802" height="279" loading="lazy" alt="Janela da Avlumi com servidores, canais, mensagens e chamada de voz" />
+    <img class="mock" src="mock.webp?v=3" width="1604" height="558" loading="lazy" alt="Janela da Avlumi com servidores, canais, mensagens e chamada de voz" />
     <img class="castelo" src="castelo.webp" width="342" height="279" loading="lazy" alt="" />
 
     <div class="chamada" id="baixar">
@@ -330,27 +334,27 @@
 
   <article class="rx-grande">
     <div class="rx-txt"><h3>Sua galera, <span class="rx-dest">num lugar só</span></h3><p>Crie servidores com canais de texto e voz, fórum e palco, cargos e permissões.</p></div>
-    <figure class="rx-img"><img src="img/rec-servidor.webp?v=2" width="1536" height="1024" alt="Servidor da Avlumi com canais de texto e voz" loading="lazy" decoding="async" /></figure>
+    <figure class="rx-img"><img src="img/rec-servidor.webp?v=3" width="1536" height="1024" alt="Servidor da Avlumi com canais de texto e voz" loading="lazy" decoding="async" /></figure>
   </article>
 
   <div class="rx-par">
-    <article class="rx-card"><h3>Conversa com <span class="rx-dest">mais vida</span></h3><p>Reações, figurinhas, emojis do servidor, enquetes, sons, mensagens que somem e tradução.</p><figure class="rx-img"><img src="img/rec-conversa.webp?v=2" width="1536" height="1024" alt="Mensagem com reações e enquete" loading="lazy" decoding="async" /></figure></article>
-    <article class="rx-card"><h3>Entre e saia <span class="rx-dest">quando quiser</span></h3><p>Salas de voz abertas, sem precisar ligar. Quem fala acende em verde.</p><figure class="rx-img"><img src="img/rec-voz.webp?v=2" width="1536" height="1024" alt="Sala de voz com quem está falando" loading="lazy" decoding="async" /></figure></article>
+    <article class="rx-card"><h3>Conversa com <span class="rx-dest">mais vida</span></h3><p>Reações, figurinhas, emojis do servidor, enquetes, sons, mensagens que somem e tradução.</p><figure class="rx-img"><img src="img/rec-conversa.webp?v=3" width="1536" height="1024" alt="Mensagem com reações e enquete" loading="lazy" decoding="async" /></figure></article>
+    <article class="rx-card"><h3>Entre e saia <span class="rx-dest">quando quiser</span></h3><p>Salas de voz abertas, sem precisar ligar. Quem fala acende em verde.</p><figure class="rx-img"><img src="img/rec-voz.webp?v=3" width="1536" height="1024" alt="Sala de voz com quem está falando" loading="lazy" decoding="async" /></figure></article>
   </div>
 
   <article class="rx-grande rx-inv">
     <div class="rx-txt"><h3>Como se estivessem <span class="rx-dest">na mesma sala</span></h3><p>Voz, vídeo e tela compartilhada em até 1080p 60 FPS no Lumen. Assista ao YouTube junto e jogue minijogos na chamada.</p></div>
-    <figure class="rx-img"><img src="img/rec-chamada.webp?v=2" width="1536" height="1024" alt="Chamada de vídeo com quatro pessoas" loading="lazy" decoding="async" /></figure>
+    <figure class="rx-img"><img src="img/rec-chamada.webp?v=3" width="1536" height="1024" alt="Chamada de vídeo com quatro pessoas" loading="lazy" decoding="async" /></figure>
   </article>
 
   <div class="rx-par">
-    <article class="rx-card"><h3>Veja quem está <span class="rx-dest">por aí</span></h3><p>Quem está online, o que está fazendo e o status da galera.</p><figure class="rx-img"><img src="img/rec-ativo.webp?v=2" width="1536" height="1024" alt="Painel Ativo agora com amigos jogando" loading="lazy" decoding="async" /></figure></article>
-    <article class="rx-card"><h3>Sempre tem <span class="rx-dest">algo pra fazer</span></h3><p>Missões do dia, conquistas, ranking, pet virtual, loja de moedas e sorteios.</p><figure class="rx-img"><img src="img/rec-missoes.webp" width="976" height="556" alt="Missões do dia e pet virtual" loading="lazy" decoding="async" /></figure></article>
+    <article class="rx-card"><h3>Veja quem está <span class="rx-dest">por aí</span></h3><p>Quem está online, o que está fazendo e o status da galera.</p><figure class="rx-img"><img src="img/rec-ativo.webp?v=3" width="1536" height="1024" alt="Painel Ativo agora com amigos jogando" loading="lazy" decoding="async" /></figure></article>
+    <article class="rx-card"><h3>Sempre tem <span class="rx-dest">algo pra fazer</span></h3><p>Missões do dia, conquistas, ranking, pet virtual, loja de moedas e sorteios.</p><figure class="rx-img"><img src="img/rec-missoes.webp?v=3" width="1536" height="1024" alt="Missões do dia e pet virtual" loading="lazy" decoding="async" /></figure></article>
   </div>
 
   <div class="rx-par">
-    <article class="rx-card" id="seguranca"><h3>Segura <span class="rx-dest">de verdade</span></h3><p>Verificação em duas etapas, aparelhos conectados, bloqueio, denúncias e histórico de moderação.</p><figure class="rx-img"><img src="img/rec-seguranca.webp" width="1058" height="486" alt="Configurações de segurança da conta" loading="lazy" decoding="async" /></figure></article>
-    <article class="rx-card"><h3>No PC e <span class="rx-dest">no celular</span></h3><p>Instale como app no computador e no celular, leve e sempre atualizado, sem baixar nada.</p><figure class="rx-img"><img src="img/rec-aparelhos.webp" width="872" height="498" alt="Avlumi no computador e no celular" loading="lazy" decoding="async" /></figure></article>
+    <article class="rx-card" id="seguranca"><h3>Segura <span class="rx-dest">de verdade</span></h3><p>Verificação em duas etapas, aparelhos conectados, bloqueio, denúncias e histórico de moderação.</p><figure class="rx-img"><img src="img/rec-seguranca.webp?v=3" width="1058" height="486" alt="Configurações de segurança da conta" loading="lazy" decoding="async" /></figure></article>
+    <article class="rx-card"><h3>No PC e <span class="rx-dest">no celular</span></h3><p>Instale como app no computador e no celular, leve e sempre atualizado, sem baixar nada.</p><figure class="rx-img"><img src="img/rec-aparelhos.webp?v=3" width="872" height="498" alt="Avlumi no computador e no celular" loading="lazy" decoding="async" /></figure></article>
   </div>
 </section>
 
